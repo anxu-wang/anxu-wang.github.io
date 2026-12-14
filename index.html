@@ -326,9 +326,90 @@
       .bio-inner { grid-template-columns: 1fr; }
       .photo-wrap { width: 100px; height: 124px; }
     }
+
+    /* BACKDROP PAINTINGS: faint, behind the margins, wide screens only */
+    .backdrop { display: none; }
+    @media (min-width: 900px) {
+      .backdrop {
+        display: block; position: fixed; inset: 0; z-index: 0;
+        pointer-events: none; mix-blend-mode: multiply;
+      }
+      .page { position: relative; z-index: 1; }
+      .bd-side { position: absolute; top: 0; bottom: 0; width: calc((100vw - 680px) / 2 + 70px); }
+      .bd-left {
+        left: 0;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 100%);
+                mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 100%);
+      }
+      .bd-right {
+        right: 0;
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
+                mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
+      }
+      .bd-side img {
+        position: absolute; left: 0; width: 100%; height: 60%;
+        object-fit: cover; pointer-events: auto;
+        opacity: 0.30;
+        filter: saturate(0.55) sepia(0.22) contrast(0.9) brightness(1.05);
+      }
+      .bd-left img { opacity: 0.44; filter: saturate(0.7) sepia(0.12) contrast(1.02) brightness(1); }
+      .bd-side img.top {
+        top: 0;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 66%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 66%, transparent 100%);
+      }
+      .bd-side img.bottom {
+        bottom: 0;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 86%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 86%, transparent 100%);
+      }
+      .bd-caption {
+        position: absolute; bottom: 4.5vh; width: calc((100vw - 680px) / 2);
+        padding: 0 10px; line-height: 1.4;
+        text-align: center; font-style: italic; font-size: clamp(0.72rem, 0.55rem + 0.4vw, 0.95rem);
+        letter-spacing: 0.04em; color: var(--ink-muted);
+      }
+      .bd-caption.left { left: 0; }
+      .bd-caption.right { right: 0; }
+    }
+  </style>
+  <style>
+    @media (min-width: 900px) {
+      .bd-side img { opacity: 0.42; filter: saturate(0.72) sepia(0.16) contrast(0.96) brightness(1.02); }
+      .bd-left img { opacity: 0.58; filter: saturate(0.85) sepia(0.1) contrast(1.05) brightness(0.98); }
+      .bd-caption { color: var(--ink-soft); }
+    }
+  </style>
+  <style>
+    @media (min-width: 900px) {
+      .bd-side img.storm { opacity: 0.30; }
+      /* right column: give the two paintings their own space instead of a long overlap */
+      .bd-right img.top {
+        height: 55%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 11%, #000 64%, rgba(0,0,0,.45) 82%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, #000 11%, #000 64%, rgba(0,0,0,.45) 82%, transparent 100%);
+      }
+      .bd-right img.bottom {
+        height: 55%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 18%, #000 36%, #000 86%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.45) 18%, #000 36%, #000 86%, transparent 100%);
+      }
+    }
   </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true">
+  <div class="bd-side bd-left">
+    <img class="top" src="img/bd_dido.jpg" alt="" title="J. M. W. Turner, Dido Building Carthage, 1815" style="object-position: 47% 50%">
+    <img class="bottom" src="img/bd_rain.jpg" alt="" title="J. M. W. Turner, Rain, Steam and Speed – The Great Western Railway, 1844" style="object-position: 62% 60%">
+  </div>
+  <div class="bd-side bd-right">
+    <img class="top" src="img/bd_venus.jpg" alt="" title="François Boucher, The Triumph of Venus, 1740" style="object-position: 50% 48%">
+    <img class="bottom storm" src="img/bd_storm.jpg" alt="" title="Pierre Auguste Cot, The Storm, 1880" style="object-position: 50% 35%">
+  </div>
+  <div class="bd-caption left">Aspiration &amp; Creation</div>
+  <div class="bd-caption right">Flourishing &amp; Beauty</div>
+</div>
 <div class="page">
 
   <header>
